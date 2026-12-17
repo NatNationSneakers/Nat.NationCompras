@@ -1,0 +1,22 @@
+{
+  "name": "Nat.NationPOS",
+  "short_name": "Nat.NationPOS",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f6",
+  "theme_color": "#c9142b",
+  "description": "Punto de venta Nat.Nation Sneakers",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#c9142b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Nat.NationPOS">
+  <meta name="description" content="Punto de venta Nat.Nation Sneakers">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Nat.NationPOS</title>
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="brand">NAT.NATION</div><div class="subbrand">SNEAKERS · PUNTO DE VENTA</div></div>
+    <span class="status">POS</span>
+  </header>
+  <main>
+    <nav class="tabs" aria-label="Módulos">
+      <button class="tab active" data-view="compras">Compras</button>
+      <button class="tab" data-view="inventario">Inventario</button>
+      <button class="tab" data-view="ventas">Ventas</button>
+      <button class="tab" data-view="caja">Caja</button>
+    </nav>
+
+    <section id="view-compras" class="view">
+      <div class="intro"><div><p class="eyebrow">CONTROL DE COMPRAS</p><h1>Pedidos solicitados</h1><p class="muted">Organiza tus pedidos y planea tus inversiones.</p></div></div>
+      <div class="summary">
+        <article class="metric"><span>Por invertir</span><strong id="investment">$0.00</strong></article>
+        <article class="metric"><span>Ganancia estimada</span><strong id="profit">$0.00</strong></article>
+      </div>
+      <button class="primary full" id="addOrder">＋ Registrar tenis solicitado</button>
+      <div class="section-head"><h2>Modelos solicitados</h2><span id="count" class="muted">0 modelos</span></div>
+      <div id="orders" class="cards"></div>
+    </section>
+
+    <section id="view-inventario" class="view hidden">
+      <p class="eyebrow">NAT.NATION</p><h1>Inventario</h1>
+      <div class="empty"><strong>Próximo módulo</strong><p>Agregaremos productos, códigos de barras, tallas y existencias por talla.</p></div>
+    </section>
+    <section id="view-ventas" class="view hidden">
+      <p class="eyebrow">NAT.NATION</p><h1>Ventas</h1>
+      <div class="empty"><strong>Próximo módulo</strong><p>Prepararemos carrito, métodos de pago, descuentos y tickets.</p></div>
+    </section>
+    <section id="view-caja" class="view hidden">
+      <p class="eyebrow">NAT.NATION</p><h1>Caja</h1>
+      <div class="empty"><strong>Próximo módulo</strong><p>Agregaremos fondo inicial, retiros, ingresos y corte de caja.</p></div>
+    </section>
+  </main>
+
+  <dialog id="orderDialog">
+    <form id="orderForm">
+      <div class="dialog-head"><div><p class="eyebrow">CONTROL DE COMPRAS</p><h2 id="dialogTitle">Nuevo modelo</h2></div><button type="button" class="close" id="closeDialog" aria-label="Cerrar">×</button></div>
+      <input type="hidden" id="editId">
+      <label>Nombre o modelo<input id="model" required maxlength="90" placeholder="Ej. Nike Air Max"></label>
+      <div class="two">
+        <label>Costo por par ($)<input id="cost" required type="number" min="0.01" step="0.01" inputmode="decimal"></label>
+        <label>Precio de venta ($)<input id="price" required type="number" min="0.01" step="0.01" inputmode="decimal"></label>
+      </div>
+      <label>Cantidad de pares<input id="quantity" required type="number" min="1" step="1" value="1" inputmode="numeric"></label>
+      <div class="analysis">
+        <div><span>Precio sugerido (+40%)</span><b id="suggested">$0.00</b></div>
+        <div><span>Ganancia por par</span><b id="perProfit">$0.00</b></div>
+        <div><span>Inversión total</span><b id="totalInvestment">$0.00</b></div>
+        <div><span>Ganancia total</span><b id="totalProfit">$0.00</b></div>
+      </div>
+      <label>Proveedor<input id="supplier" maxlength="90" placeholder="Nombre del proveedor"></label>
+      <label>WhatsApp del proveedor<input id="phone" type="tel" inputmode="tel" placeholder="Ej. 5215512345678"></label>
+      <label>Recordatorio de compra<input id="reminder" type="datetime-local"></label>
+      <label class="check"><input id="purchased" type="checkbox"> Pedido comprado</label>
+      <div class="actions"><button type="button" class="secondary" id="cancelDialog">Cancelar</button><button class="primary" type="submit">Guardar pedido</button></div>
+    </form>
+  </dialog>
+  <footer>Nat.Nation Sneakers · Donde empieza tu estilo.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
